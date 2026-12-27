@@ -1,0 +1,8 @@
+---
+description: Architecture guardrails for this repository
+alwaysApply: true
+---
+
+Read and follow `AGENTS.md` (commands, hard rules, review rules), `architecture-intent.md` and `docs/adr/` before proposing or editing code.
+
+Do not weaken guardrail files, add inline suppressions, or bypass checks. Run `npm run check` before reporting work complete.
