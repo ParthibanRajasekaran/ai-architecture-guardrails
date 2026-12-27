@@ -1,0 +1,31 @@
+name: Architecture decision proposal
+description: Propose a new boundary or change an existing one
+title: "ADR proposal: "
+labels: ["adr"]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What problem or force needs a decision? Link code or incidents.
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: Proposed decision
+      description: The exact boundary, contract or rule.
+    validations:
+      required: true
+  - type: textarea
+    id: enforcement
+    attributes:
+      label: How would it be enforced mechanically?
+      description: A dependency-cruiser rule, an ESLint rule, a CI check. If prose only, say why.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Existing violations
+      description: How many today? Would we need waivers, and for how long?
