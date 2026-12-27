@@ -1,0 +1,31 @@
+name: Idea or port
+description: Suggest an example, a port to another stack, a rule or a doc improvement
+title: "idea: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the situation you hit while adopting or using this.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help?
+    validations:
+      required: true
+  - type: dropdown
+    id: stack
+    attributes:
+      label: Stack
+      options: [TypeScript or JavaScript, JVM, Python, PHP, Go, Other, Not stack specific]
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I would be willing to send a pull request

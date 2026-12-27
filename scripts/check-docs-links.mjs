@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-const FILES = ['AGENTS.md', 'CLAUDE.md', 'README.md', 'SECURITY.md', 'CONTRIBUTING.md', 'architecture-intent.md', '.github/copilot-instructions.md'];
+const FILES = ['AGENTS.md', 'CLAUDE.md', 'README.md', 'SECURITY.md', 'CONTRIBUTING.md', 'SUPPORT.md', 'CHANGELOG.md', 'architecture-intent.md', '.github/copilot-instructions.md'];
 const DIRS = ['docs', '.claude/rules', '.claude/commands', '.agents/skills', '.cursor/rules'];
 
 function collect(dir) {
