@@ -1,6 +1,8 @@
 # Time-boxed architecture guardrail exceptions.
 # Every waiver MUST have an owner, linked ADR, and hard expiry date (YYYY-MM-DD).
 # CI runs `node scripts/check-waivers.mjs` and fails on expired or malformed entries.
+# An unexpired waiver exempts exactly one file from exactly one dependency-cruiser rule
+# (see scripts/lib/waivers.cjs). When it expires the violation fails the build again.
 #
 # Example entry:
 # - id: WAIVER-001
