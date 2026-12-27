@@ -2,17 +2,23 @@
 # CODEOWNERS from the PR base branch, so a PR cannot exempt itself.
 # Adopting teams: replace @ParthibanRajasekaran with your architecture owners team.
 
-/.github/                   @ParthibanRajasekaran
-/AGENTS.md                  @ParthibanRajasekaran
-/CLAUDE.md                  @ParthibanRajasekaran
-/.dependency-cruiser.js     @ParthibanRajasekaran
-/eslint.config.mjs          @ParthibanRajasekaran
-/tsconfig.json              @ParthibanRajasekaran
-/docs/adr/                  @ParthibanRajasekaran
-/docs/adr/waivers.yaml      @ParthibanRajasekaran
-/.codex/                    @ParthibanRajasekaran
-/.claude/                   @ParthibanRajasekaran
-/tests/guardrails/          @ParthibanRajasekaran
-/scripts/check-waivers.mjs  @ParthibanRajasekaran
-/.claude/hooks/             @ParthibanRajasekaran
-/SECURITY.md                @ParthibanRajasekaran
+/.github/                    @ParthibanRajasekaran
+/.agents/                    @ParthibanRajasekaran
+/.claude/                    @ParthibanRajasekaran
+/.codex/                     @ParthibanRajasekaran
+/.cursor/                    @ParthibanRajasekaran
+/.devcontainer/              @ParthibanRajasekaran
+/AGENTS.md                   @ParthibanRajasekaran
+/CLAUDE.md                   @ParthibanRajasekaran
+/SECURITY.md                 @ParthibanRajasekaran
+/architecture-intent.md      @ParthibanRajasekaran
+/.dependency-cruiser.js      @ParthibanRajasekaran
+/eslint.config.mjs           @ParthibanRajasekaran
+/tsconfig.json               @ParthibanRajasekaran
+/package.json                @ParthibanRajasekaran
+/package-lock.json           @ParthibanRajasekaran
+/.nvmrc                      @ParthibanRajasekaran
+/docs/adr/                   @ParthibanRajasekaran
+/docs/ruleset/               @ParthibanRajasekaran
+/tests/guardrails/           @ParthibanRajasekaran
+/scripts/                    @ParthibanRajasekaran
