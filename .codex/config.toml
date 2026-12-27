@@ -1,4 +1,5 @@
 # Opt-in OpenAI Codex project configuration (loaded only in trusted projects).
+# Keys verified against Codex's published config schema (codex-rs/core/config.schema.json).
 # Inside `workspace-write`, Codex automatically keeps .git/, .agents/, .codex/, and .aws/ read-only.
 
 approval_policy = "on-request"
@@ -10,3 +11,6 @@ allow_login_shell = false
 # IMPORTANT: Defaults to `true` in Codex (exposing *_KEY, *_SECRET, *_TOKEN env vars).
 ignore_default_excludes = false
 inherit = "core"
+
+[sandbox_workspace_write]
+network_access = false
