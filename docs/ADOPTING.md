@@ -23,7 +23,7 @@ Existing violations will fail the first run. Options, from least to most effort:
 
 - Set a rule's `severity` to `warn`, track the count, and promote to `error` once it reaches zero.
 - Generate a dependency-cruiser baseline of known violations (`--ignore-known`) so only new violations fail.
-- Record each deliberate exception in `docs/adr/waivers.yaml` with an owner, an ADR and an expiry. Keep the horizon short (the check caps it at 180 days).
+- Record each deliberate exception in `docs/adr/waivers.yaml` with an owner, an ADR and an expiry. An active waiver exempts that one file from that one rule, and the check caps the horizon at 180 days. Ask for a plan before generating waivers for many files, and expect the count to fall.
 
 Do not use a global `doNotFollow` for legacy code. It hides whole subtrees from every rule.
 
@@ -38,11 +38,15 @@ Copy `tests/guardrails/verify-guardrails.mjs` and add one probe per rule. A guar
 - Keep `permissions: {}` at the workflow level and grant `contents: read` per job.
 - Treat PR text, issues and comments as untrusted input to any agent that reads them.
 
-A solo maintainer cannot satisfy their own Code Owner review. Add a second reviewer or keep the ruleset for the check requirements only.
+Apply the ruleset in `docs/ruleset/`. A solo maintainer cannot satisfy their own Code Owner review, so that definition lets the admin role bypass through a pull request. With a team, remove the bypass.
 
 ## 6. Tell every assistant the same thing
 
 Keep one contract in `AGENTS.md` and point the others at it: `CLAUDE.md` imports it, Copilot gets a short pointer file, Codex reads `AGENTS.md` natively. Keep it a map (commands, hard rules, review rules), not an encyclopedia.
+
+## 7. Teach the habits
+
+Guardrails work best when people know why they exist. Walk the team through [AI-WORKFLOW.md](AI-WORKFLOW.md) and review which rules fire most after a month.
 
 ## Equivalents outside TypeScript
 
