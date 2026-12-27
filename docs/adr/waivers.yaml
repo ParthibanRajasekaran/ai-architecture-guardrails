@@ -1,0 +1,14 @@
+# Time-boxed architecture guardrail exceptions.
+# Every waiver MUST have an owner, linked ADR, and hard expiry date (YYYY-MM-DD).
+# CI runs `node scripts/check-waivers.mjs` and fails on expired or malformed entries.
+#
+# Example entry:
+# - id: WAIVER-001
+#   rule: no-controller-to-infrastructure
+#   path: src/controllers/LegacyWebhookController.ts
+#   owner: "@your-org/payments-team"
+#   adr: docs/adr/ADR-009-controllers-use-services.md
+#   reason: Temporary migration shim while moving cache lookup into WebhookService.
+#   expires_on: "2027-03-31"
+
+waivers: []
