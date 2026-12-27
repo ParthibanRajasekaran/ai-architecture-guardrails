@@ -1,6 +1,6 @@
 {
   "name": "ai-architecture-guardrails",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Illustrative template: capture architecture intent, encode it as CI invariants, gate PRs on decisions.",
   "engines": {
