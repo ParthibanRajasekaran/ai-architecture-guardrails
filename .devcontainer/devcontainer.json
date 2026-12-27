@@ -1,0 +1,12 @@
+{
+  "name": "ai-architecture-guardrails",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "remoteUser": "node",
+  "containerUser": "node",
+  "postCreateCommand": "npm ci",
+  "runArgs": ["--security-opt=no-new-privileges", "--cap-drop=ALL"],
+  "containerEnv": { "HUSKY": "1" },
+  "customizations": {
+    "vscode": { "extensions": ["dbaeumer.vscode-eslint"] }
+  }
+}
