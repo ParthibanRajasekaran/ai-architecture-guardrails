@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-27
+
+### Changed
+- Package version now matches the release tag
+
 ## [1.0.1] - 2026-12-27
 
 Documentation and community files only. No rule, script or workflow changed.
@@ -35,6 +40,7 @@ First release as an adoptable reference.
 ### Changed
 - `dependency-cruiser` 16 to 18. This requires Node `^22 || ^24 || >=26`
 
-[Unreleased]: https://github.com/ParthibanRajasekaran/ai-architecture-guardrails/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/ParthibanRajasekaran/ai-architecture-guardrails/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/ParthibanRajasekaran/ai-architecture-guardrails/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/ParthibanRajasekaran/ai-architecture-guardrails/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/ParthibanRajasekaran/ai-architecture-guardrails/releases/tag/v1.0.0
