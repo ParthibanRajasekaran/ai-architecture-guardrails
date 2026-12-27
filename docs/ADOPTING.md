@@ -29,7 +29,7 @@ Do not use a global `doNotFollow` for legacy code. It hides whole subtrees from 
 
 ## 4. Prove the rules bite
 
-Copy `tests/guardrails/verify-guardrails.mjs` and add one probe per rule. A guardrail that cannot fail is worse than none, because it looks like coverage. Run it in CI.
+Copy `tests/guardrails/verify-guardrails.mjs` and add one probe per rule. Give the assistant a golden path to imitate (`src/controllers/RateController.ts` and friends) so a blocked shortcut has somewhere to go. A guardrail that cannot fail is worse than none, because it looks like coverage. Run it in CI.
 
 ## 5. Protect the guardrails
 
@@ -50,12 +50,7 @@ Guardrails work best when people know why they exist. Walk the team through [AI-
 
 ## Equivalents outside TypeScript
 
-| Stack | Boundary rules | Notes |
-|---|---|---|
-| JVM | [ArchUnit](https://www.archunit.org/) | Rules are unit tests; the negative-test idea still applies |
-| Python | [import-linter](https://import-linter.readthedocs.io/) | Contracts in `.importlinter` |
-| Go | `go-arch-lint`, or `internal/` packages | The compiler already enforces `internal/` |
-| Any | Custom lint rule or a script over the import graph | Fine for a single rule |
+See [PORTING.md](PORTING.md) for ArchUnit, import-linter, Deptrac and go-arch-lint starters.
 
 ## What stays human
 

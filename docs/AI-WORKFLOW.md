@@ -17,7 +17,7 @@ no-controller-to-infrastructure: ADR-009: Controllers must call application serv
 Move this access into a service in src/services/ and call the service method.
 ```
 
-A good message turns a failed run into the next correct edit with no human in the loop.
+A good message turns a failed run into the next correct edit with no human in the loop. See [examples/](examples/README.md) for three real ones, and pair each ban with a golden path to copy.
 
 ## 3. Define done as commands
 
