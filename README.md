@@ -13,6 +13,7 @@ All rules, ADR numbers and paths are illustrative. Replace them with your own. S
 | **Capture** | One page of boundaries and reasons, plus ADRs for each decision | `architecture-intent.md`, `docs/adr/` |
 | **Tell the agent** | One shared contract for every coding assistant | `AGENTS.md` (Claude Code imports it from `CLAUDE.md`), `.github/copilot-instructions.md`, `.claude/rules/` |
 | **Encode** | Invariants that fail the build, name the ADR they protect, and say how to fix it | `.dependency-cruiser.js`, `eslint.config.mjs` |
+| **Show** | A clean example to copy next to every ban, and sessions of rules blocking and assistants recovering | `src/controllers/RateController.ts`, `docs/examples/` |
 | **Prove** | Negative tests that plant a violation per rule and require the build to fail | `tests/guardrails/` |
 | **Gate** | "Which decision does this touch?" on every PR, plus required checks | `.github/pull_request_template.md`, `.github/workflows/` |
 | **Protect** | The guardrails themselves need an owner, so nobody weakens them to get green | `.github/CODEOWNERS`, rulesets, `.claude/` hooks |
@@ -37,7 +38,7 @@ npm run test:architecture
 # error no-controller-to-infrastructure: src/controllers/PaymentController.ts -> src/infrastructure/cache.ts
 ```
 
-The rule's `comment` names ADR-009 and says what to do instead, so the person (or the assistant) can self-correct from the tool output alone.
+The output includes the rule's `comment`, which names ADR-009 and says what to do instead, so the person (or the assistant) can self-correct from the tool output alone. See [docs/examples/](docs/examples/README.md) for real blocked-then-fixed sessions.
 
 ## What runs where
 
@@ -45,6 +46,9 @@ The rule's `comment` names ADR-009 and says what to do instead, so the person (o
 |---|---|---|
 | Types | `npm run typecheck` | Strict TypeScript errors |
 | Lint | `npm run lint` | Raw `fetch` and direct `fetchWithRetry()` (things an import graph cannot see) |
+| Golden path | `npm run test:unit` | The reference controller -> service -> infrastructure example still works |
+| Docs | `npm run test:docs` | Instruction files pointing at files that no longer exist |
+| PR diff (CI) | `node scripts/check-pr-integrity.mjs` | New suppression comments or focused/skipped tests, for any tool or person |
 | Boundaries | `npm run test:architecture` | Upward imports across layers, runtime cycles, orphans |
 | Waivers | `npm run test:waivers` | Expired, malformed, over-long, or dangling exceptions |
 | Rules still bite | `npm run test:guardrails` | A rule that silently stopped matching |
@@ -53,6 +57,9 @@ The rule's `comment` names ADR-009 and says what to do instead, so the person (o
 
 - [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md): ten habits and prompt patterns for using assistants productively with guardrails
 - [docs/ADOPTING.md](docs/ADOPTING.md): bring this into an existing codebase
+- [docs/PORTING.md](docs/PORTING.md): the same model with ArchUnit, import-linter, Deptrac and go-arch-lint
+- [docs/examples/](docs/examples/README.md): rules blocking an assistant and the self-correction that follows
+- [.devcontainer/](.devcontainer/README.md): run your assistant in a container, a real boundary
 - [docs/adr/ADR-012-guardrails-are-protected.md](docs/adr/ADR-012-guardrails-are-protected.md): why the guardrails protect themselves
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to propose changes
 
@@ -76,5 +83,9 @@ Local layers still earn their keep because they shorten the feedback loop: `.cla
 - **Only mechanical rules are enforced.** Trade-offs, rule retirement and deliberate exceptions stay human. Review the rules like code.
 - **ADR-011 (cross-service contracts) is prose here.** The sample is a single package. In a monorepo, encode it with a dependency-cruiser regex group such as `^packages/([^/]+)/` forbidding imports into another package's internals.
 - dependency-cruiser fits JavaScript and TypeScript. See [docs/ADOPTING.md](docs/ADOPTING.md) for JVM, Python and Go equivalents.
+
+## Use it as a template
+
+This is a GitHub template repository: choose **Use this template**, then replace the sample layers, ADRs and `CODEOWNERS` handle with your own. `.nvmrc` pins Node 22 to match CI.
 
 Licence: MIT. See the LICENSE file.
