@@ -3,11 +3,21 @@
   "version": "0.1.0",
   "private": true,
   "description": "Illustrative template: capture architecture intent, encode it as CI invariants, gate PRs on decisions.",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "test:architecture": "depcruise src --config .dependency-cruiser.js"
+    "typecheck": "tsc --noEmit",
+    "test:architecture": "depcruise src --config .dependency-cruiser.js",
+    "test:waivers": "node scripts/check-waivers.mjs",
+    "test:guardrails": "node tests/guardrails/verify-guardrails.mjs",
+    "lint": "eslint src",
+    "check": "npm run typecheck && npm run lint && npm run test:architecture && npm run test:waivers && npm run test:guardrails"
   },
   "devDependencies": {
     "dependency-cruiser": "^16.0.0",
-    "typescript": "^5.4.0"
+    "eslint": "^10.17.0",
+    "typescript": "^5.4.0",
+    "typescript-eslint": "^8.77.0"
   }
 }
