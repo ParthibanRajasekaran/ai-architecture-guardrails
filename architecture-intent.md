@@ -13,7 +13,8 @@ Keep this under one page. If it is not in the repo, the assistant cannot see it.
 - Contract changes are reviewed by the owning team.
 
 ## Dependencies
-- Use `platform/http-client`. Do not call `fetchWithRetry()` or raw `fetch`. (enforced by ESLint)
+- Make HTTP calls with `httpGetJson` in `src/infrastructure/httpClient.ts`, reached through a service. Do not call `fetchWithRetry()` or raw `fetch`. (enforced by ESLint)
+- Copy the golden path: `src/controllers/RateController.ts` -> `src/services/ExchangeRateService.ts` -> `src/infrastructure/httpClient.ts`, tested in `tests/unit/rate.test.ts`.
 
 ## Exceptions
 - Time-boxed, owned and linked to an ADR in `docs/adr/waivers.yaml`. They expire.

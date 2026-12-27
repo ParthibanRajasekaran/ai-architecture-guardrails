@@ -6,9 +6,10 @@
 import tseslint from 'typescript-eslint';
 
 const HTTP_MESSAGE =
-  'Use the approved platform/http-client wrapper instead of raw fetch (see architecture-intent.md).';
+  'Do not call fetch directly. Call httpGetJson from src/infrastructure/httpClient.ts through a service (see architecture-intent.md).';
 
-export default tseslint.config({
+export default tseslint.config(
+  {
   files: ['src/**/*.ts'],
   languageOptions: { parser: tseslint.parser },
   rules: {
@@ -23,8 +24,14 @@ export default tseslint.config({
       'error',
       {
         selector: "CallExpression[callee.name='fetchWithRetry']",
-        message: 'Do not call fetchWithRetry() directly. Use platform/http-client (see architecture-intent.md).',
+        message: 'Do not call fetchWithRetry() directly. Use httpGetJson from src/infrastructure/httpClient.ts through a service (see architecture-intent.md).',
       },
     ],
   },
-});
+},
+  {
+    // The approved HTTP client is the single place allowed to call fetch.
+    files: ['src/infrastructure/httpClient.ts'],
+    rules: { 'no-restricted-globals': 'off', 'no-restricted-properties': 'off' },
+  }
+);
