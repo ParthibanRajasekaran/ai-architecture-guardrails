@@ -4,7 +4,7 @@
   "private": true,
   "description": "Illustrative template: capture architecture intent, encode it as CI invariants, gate PRs on decisions.",
   "engines": {
-    "node": ">=20"
+    "node": "^22 || ^24 || >=26"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
