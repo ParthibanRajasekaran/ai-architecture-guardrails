@@ -9,9 +9,11 @@ const WAIVERS_PATH = waiversPath();
 const REQUIRED_FIELDS = ['id', 'rule', 'path', 'owner', 'adr', 'reason', 'expires_on'];
 // A waiver is a time-boxed exception, not a permanent one. Cap how far out it can be.
 const MAX_WAIVER_DAYS = 180;
-const KNOWN_RULES = new Set(
-  require(path.resolve(process.cwd(), '.dependency-cruiser.js')).forbidden.map((r) => r.name)
-);
+// Rules enforced by dependency-cruiser, plus the diff check in check-pr-integrity.mjs.
+const KNOWN_RULES = new Set([
+  ...require(path.resolve(process.cwd(), '.dependency-cruiser.js')).forbidden.map((r) => r.name),
+  'no-inline-suppressions',
+]);
 
 if (!fs.existsSync(WAIVERS_PATH)) {
   console.error(`Missing waiver register: ${WAIVERS_PATH}`);
