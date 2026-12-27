@@ -8,15 +8,19 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test:architecture": "depcruise src --config .dependency-cruiser.js",
+    "test:architecture": "depcruise src --config .dependency-cruiser.js --output-type err-long",
     "test:waivers": "node scripts/check-waivers.mjs",
     "test:guardrails": "node tests/guardrails/verify-guardrails.mjs",
     "lint": "eslint src",
-    "check": "npm run typecheck && npm run lint && npm run test:architecture && npm run test:waivers && npm run test:guardrails"
+    "check": "npm run typecheck && npm run lint && npm run test:architecture && npm run test:unit && npm run test:docs && npm run test:waivers && npm run test:guardrails",
+    "test:unit": "node --import tsx --test tests/unit/*.test.ts",
+    "test:integrity": "node scripts/check-pr-integrity.mjs",
+    "test:docs": "node scripts/check-docs-links.mjs"
   },
   "devDependencies": {
     "dependency-cruiser": "^18.9.1",
     "eslint": "^10.17.0",
+    "tsx": "^4.23.16",
     "typescript": "^5.4.0",
     "typescript-eslint": "^8.77.0"
   }
