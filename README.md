@@ -139,6 +139,7 @@ The checks are real and tested. The sample application is deliberately tiny. Tre
 - Waivers apply to dependency-cruiser rules only, not ESLint rules or TypeScript errors.
 - Only mechanical rules are enforced. Trade-offs, rule retirement and exceptions stay human.
 - ADR-011 (cross-service contracts) is prose here, because the sample is one package. [ADOPTING.md](docs/ADOPTING.md) shows how to encode it in a monorepo.
+- The sample payment code is illustrative. Its in-memory idempotency cache is per-process, unbounded and not scoped to a caller, so do not copy it as a payments design.
 - The dev container definition has not been run in CI.
 
 ## Learn more
