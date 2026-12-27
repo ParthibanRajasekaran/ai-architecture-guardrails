@@ -132,4 +132,93 @@ try {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }
 
+// ESLint ban: a raw fetch outside the approved client must fail lint.
+const lintProbe = path.join(ROOT, `src/services/${PROBE}Lint.ts`);
+try {
+  fs.writeFileSync(lintProbe, `export const probe = (u: string) => fetch(u);\n`, 'utf8');
+  let lintFailed = false;
+  try {
+    execFileSync(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['eslint', 'src'], { cwd: ROOT, stdio: 'pipe', encoding: 'utf8' });
+  } catch {
+    lintFailed = true;
+  }
+  if (lintFailed) console.log('PASS lint: raw fetch is rejected');
+  else {
+    console.error('FAIL lint: raw fetch outside httpClient did NOT fail eslint.');
+    failures++;
+  }
+} finally {
+  fs.rmSync(lintProbe, { force: true });
+}
+
+// check-waivers.mjs itself must fail on an expired or dangling waiver.
+const waiverScriptCases = [
+  { name: 'expired waiver fails check-waivers', expectFail: true, reg: { rule: 'no-circular', file: 'src/services/PaymentService.ts', expires: '2000-01-01' } },
+  { name: 'waiver for a missing path fails check-waivers', expectFail: true, reg: { rule: 'no-circular', file: 'src/nope.ts', expires: future } },
+  { name: 'waiver for an unknown rule fails check-waivers', expectFail: true, reg: { rule: 'no-such-rule', file: 'src/services/PaymentService.ts', expires: future } },
+  { name: 'valid waiver passes check-waivers', expectFail: false, reg: { rule: 'no-circular', file: 'src/services/PaymentService.ts', expires: future } },
+];
+const tmpDir2 = fs.mkdtempSync(path.join(os.tmpdir(), 'guardrail-waiver-script-'));
+try {
+  for (const c of waiverScriptCases) {
+    const reg = path.join(tmpDir2, 'w.yaml');
+    fs.writeFileSync(
+      reg,
+      `waivers:\n  - id: PROBE\n    rule: ${c.reg.rule}\n    path: ${c.reg.file}\n    owner: "@probe"\n    adr: docs/adr/ADR-009-controllers-use-services.md\n    reason: test\n    expires_on: "${c.reg.expires}"\n`,
+      'utf8'
+    );
+    let failed = false;
+    try {
+      execFileSync('node', ['scripts/check-waivers.mjs'], { cwd: ROOT, stdio: 'pipe', env: { ...process.env, WAIVERS_FILE: reg } });
+    } catch {
+      failed = true;
+    }
+    if (failed === c.expectFail) console.log(`PASS ${c.name}`);
+    else {
+      console.error(`FAIL ${c.name}`);
+      failures++;
+    }
+  }
+} finally {
+  fs.rmSync(tmpDir2, { recursive: true, force: true });
+}
+
+// check-pr-integrity.mjs: run against a throwaway git repo so no history is needed.
+const marker = (...parts) => parts.join('');
+const sandbox = fs.mkdtempSync(path.join(os.tmpdir(), 'guardrail-integrity-'));
+const sh = (args, opts = {}) =>
+  execFileSync('git', args, { cwd: sandbox, stdio: 'pipe', encoding: 'utf8', env: { ...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t' }, ...opts });
+const integrityScript = path.join(ROOT, 'scripts/check-pr-integrity.mjs');
+const integrityCases = [
+  { name: 'added ts suppression is rejected', line: `// ${marker('@ts', '-ignore')}\nexport const x = 1;\n`, file: 'a.ts', expectFail: true },
+  { name: 'added focused test is rejected', line: `it.${marker('on', 'ly')}('x', () => {});\n`, file: 'a.test.ts', expectFail: true },
+  { name: 'markdown may mention suppressions', line: `We ban ${marker('eslint', '-disable')} comments.\n`, file: 'notes.md', expectFail: false },
+  { name: 'clean change passes', line: `export const y = 2;\n`, file: 'b.ts', expectFail: false },
+];
+try {
+  sh(['init', '-q', '-b', 'main']);
+  fs.writeFileSync(path.join(sandbox, 'seed.txt'), 'seed\n');
+  sh(['add', '.']);
+  sh(['commit', '-q', '-m', 'seed']);
+  for (const c of integrityCases) {
+    sh(['checkout', '-q', '-B', 'work', 'main']);
+    fs.writeFileSync(path.join(sandbox, c.file), c.line);
+    sh(['add', '.']);
+    sh(['commit', '-q', '-m', 'change']);
+    let failed = false;
+    try {
+      execFileSync('node', [integrityScript, 'main'], { cwd: sandbox, stdio: 'pipe', env: { ...process.env, WAIVERS_FILE: path.join(sandbox, 'none.yaml') } });
+    } catch {
+      failed = true;
+    }
+    if (failed === c.expectFail) console.log(`PASS integrity: ${c.name}`);
+    else {
+      console.error(`FAIL integrity: ${c.name}`);
+      failures++;
+    }
+  }
+} finally {
+  fs.rmSync(sandbox, { recursive: true, force: true });
+}
+
 process.exit(failures > 0 ? 1 : 0);
