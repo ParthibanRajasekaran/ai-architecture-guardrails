@@ -4,6 +4,7 @@
 // staying green by accident.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 
 const ROOT = process.cwd();
@@ -53,12 +54,13 @@ function cleanup() {
   }
 }
 
-function runDepcruise() {
+function runDepcruise(env = {}) {
   try {
     execFileSync(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['depcruise', 'src', '--config', '.dependency-cruiser.js'], {
       cwd: ROOT,
       stdio: 'pipe',
       encoding: 'utf8',
+      env: { ...process.env, ...env },
     });
     return { failed: false, output: '' };
   } catch (err) {
@@ -87,6 +89,47 @@ try {
   }
 } finally {
   cleanup();
+}
+
+// Waiver behaviour: an active waiver exempts exactly one file from exactly one
+// rule; an expired waiver stops applying so the violation fails again.
+const waiverProbeFile = `src/controllers/${PROBE}.ts`;
+const waiverProbeBody = `import { cache } from '../infrastructure/cache';\nexport const probe = cache.size;\n`;
+const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'guardrail-waivers-'));
+
+function waiverRegister(name, { rule, file, expires }) {
+  const registerPath = path.join(tmpDir, `${name}.yaml`);
+  fs.writeFileSync(
+    registerPath,
+    `waivers:\n  - id: PROBE\n    rule: ${rule}\n    path: ${file}\n    owner: "@probe"\n    adr: docs/adr/ADR-009-controllers-use-services.md\n    reason: test\n    expires_on: "${expires}"\n`,
+    'utf8'
+  );
+  return registerPath;
+}
+
+const future = new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10);
+const waiverCases = [
+  { name: 'active waiver exempts the waived file', expectFail: false, reg: { rule: 'no-controller-to-infrastructure', file: waiverProbeFile, expires: future } },
+  { name: 'expired waiver no longer exempts', expectFail: true, reg: { rule: 'no-controller-to-infrastructure', file: waiverProbeFile, expires: '2000-01-01' } },
+  { name: 'waiver for a different rule does not exempt', expectFail: true, reg: { rule: 'no-circular', file: waiverProbeFile, expires: future } },
+  { name: 'waiver for a different file does not exempt', expectFail: true, reg: { rule: 'no-controller-to-infrastructure', file: 'src/controllers/PaymentController.ts', expires: future } },
+];
+
+try {
+  for (const c of waiverCases) {
+    cleanup();
+    fs.writeFileSync(path.join(ROOT, waiverProbeFile), waiverProbeBody, 'utf8');
+    const { failed } = runDepcruise({ WAIVERS_FILE: waiverRegister('case', c.reg) });
+    if (failed === c.expectFail) {
+      console.log(`PASS waivers: ${c.name}`);
+    } else {
+      console.error(`FAIL waivers: ${c.name} (build ${failed ? 'failed' : 'passed'}, expected ${c.expectFail ? 'fail' : 'pass'})`);
+      failures++;
+    }
+  }
+} finally {
+  cleanup();
+  fs.rmSync(tmpDir, { recursive: true, force: true });
 }
 
 process.exit(failures > 0 ? 1 : 0);
